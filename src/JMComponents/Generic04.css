@@ -1,0 +1,506 @@
+
+.M4thumbnail-container {
+    display: grid; 
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    grid-gap: 5px; 
+    margin-top: 20px;
+  
+  }
+.M4thumbnail-wrapper {
+    margin-top: 20px;
+    margin-left: 15%;  
+  }
+  
+.M4thumbnail-imageV {
+    width: 50px; 
+    height: 50px;
+    cursor: pointer;
+    border: 2px solid #ddd; 
+    border-radius: 5px;
+    object-fit: cover; 
+    transition: transform 0.3s ease;
+  }
+  
+.M4thumbnail-image:hover {
+    transform: scale(1.1); 
+  }
+.contenidor-flexAR {
+  display: flex;
+ align-items: center;
+ margin-bottom: 10px;
+ justify-content: space-between;
+}
+
+.nom-textAR {
+  font-weight: bold;
+  margin-bottom: 5px;
+  margin-right:5px;
+  min-width: 60px;
+  text-align: left;
+}
+
+ 
+.Icustom-textareaAR {
+  width: 100%; /* El camp ocuparà tot l'ample disponible */
+  padding: 10px; /* Augmenta l'espai dins del camp */
+  border: 1px solid #7b7a7a;
+  border-radius: 2px;
+  font-size: 14px;
+  flex-grow: 1;
+  font-weight: bold;
+}
+
+ 
+.Icustom-textareaAR:focus {
+  border-color: #66afe9;
+  outline: none;
+  box-shadow: 0 0 5px rgba(50, 96, 134, 0.6);
+}
+.P03-cap2P  {  
+    
+  flex-wrap: wrap;
+  flex-direction: row;  
+  justify-content: space-between;  
+  background-color: #d3d3d3;
+  border-radius: 5px;
+  border: 4px solid rgb(25, 25, 26); 
+  margin: 10px;  
+}
+
+.P03-lin1 {
+  text-align: left;
+  font-size:small;
+  margin: 5px;
+  font-weight: bold;
+}
+.P04 {
+  width:400px;
+  border-collapse: collapse;
+  color: black;
+  font-size:x-small;    
+  overflow: hidden;
+  height: 100px;
+  align-items: center;
+  justify-content: center; 
+  
+}
+
+.P04-1 {
+  width:400px;
+  border-collapse: collapse;
+  color: black;
+  font-size:medium;
+  font-weight: bold;     
+  height: 40px;
+  padding: 5px 0px 0px 0px;  
+  margin: 10px 0px 0px 0px;       
+  text-align: center;
+  background-color: #f2f2f2;
+}
+.P04-t1 {   
+  width: 200px;
+  font-weight: bold;  
+}
+.P04-t2 {   
+  width: 50px;
+   
+}
+
+
+.BP02-gen {
+    text-align: center;    
+    width: 420px;
+    height:650px; 
+    
+    overflow-y: auto;
+    padding: 5px;
+    background-color: #45e7da;
+    border-radius: 5px;
+    border: 5px solid white;
+    font-size: calc(8px + 2vmin);
+    color:black;
+    margin:auto;
+  }
+  .BP02-cap0 {  
+    font-weight: bold; 
+      margin:  5px;  
+  }
+  .BP02-cap2 {  
+    font-size: calc(15px);
+    color: black;
+    padding: 5px 5px 5px 5px;
+    margin:  0px 0px 5px 0px;
+  }
+  
+  .BP02-cap5 {    
+    background-color: #bbbdc1;    
+    color: white;
+  }
+  
+  @media (max-width: 768px) {
+    .BP02, .BP02-gen {
+        width: 90%;
+    }
+  
+    .BP02-header {
+        height: auto;
+    }
+  
+    .BP02-cap5 {
+        font-size: calc(10px + 1.5vmin);
+    }
+  
+    .BP02-capG {
+        max-height: 200px;
+    }
+  }
+  
+  .BP02-capG {
+      max-height: 270px;     
+      overflow-y:scroll;     
+  }
+  .BP02-buto {
+    width: 140px;
+    font-size: calc(14px);
+      margin-top: 12px;    
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      padding: 3px 3px 3px 3px;
+      margin:  3px 3px 3px 3px;
+      
+      
+  }
+  .BP02-buto:hover {
+    background-color: rgb(131, 139, 142);
+    color: white; 
+  }
+  
+  button.btn:hover {
+      background-color: #009eb3;
+  }
+  
+
+  .BTabla-nom {
+      width: 400px;
+      font-weight: bold;      
+    }  
+  .Btabla th, .Btabla td {
+      border: 1px solid #ddd;
+      padding: 8px;
+      text-align: left;
+    }  
+    .Btabla th {
+      background-color: #f2f2f2;
+    }
+    
+    .Btabla tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+    
+    .Btabla tr:hover {
+      background-color: #ddd;
+    }
+    .P02b-link4 {   
+      font-size: calc(10px);
+      color: black;
+      margin: 0px  0px 0px 15px;
+    }
+    .form-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px; /* Espai entre Label i Input */
+    }
+
+    /* Estil per al grup de botons */
+.button-group {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button-group button {
+  margin-bottom: 10px; /* Espai entre botons */
+}
+
+/* Opcional: estil del botó "Alta" */
+.boton-alta {
+  color: #007bff; /* Blau Bootstrap */
+  text-decoration: underline;
+}
+
+/* Estil general per als botons */
+.boton-redCorporative {
+  background-color: #007bff; /* Color corporatiu */
+  border-color: #0056b3;
+  color: white;
+}
+
+.boton-redCorporative:hover {
+  background-color: #0056b3; /* Canvia el color en passar per sobre */
+  border-color: #003d80;
+}
+
+ /* Estil per al grup de botons */
+.button-group {
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+}
+
+.button-group button {
+  margin-bottom: 10px; /* Espai entre botons */
+}
+
+/* Opcional: estil del botó "Alta" */
+.boton-alta {
+  color: #007bff; /* Blau Bootstrap */
+  text-decoration: underline;
+}
+
+/* Estil general per als botons */
+.boton-redCorporative {
+  background-color: #007bff; /* Color corporatiu */
+  border-color: #0056b3;
+  color: white;
+}
+
+.boton-redCorporative:hover {
+  background-color: #0056b3; /* Canvia el color en passar per sobre */
+  border-color: #003d80;
+}
+   
+.custom-card {
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+.custom-card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.custom-card.selected {
+  border: 2px solid #f1c40f;
+  background-color: rgba(241, 196, 15, 0.2);
+}
+ /*
+.card-img-top {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+} */
+
+.card-img-top {
+  width: 70px;  
+  height: 120px;
+  margin: auto; 
+  display: block;
+  object-fit: cover;
+  border-radius: 4px;
+} 
+
+
+.custom-card-text {
+  font-weight: bold;
+  font-size: 16px;
+}
+.grid-container04R {
+  display: grid;
+  
+  grid-template-columns: repeat(6, 1fr); /* 6 columnes iguals */
+  gap: 4px; /* Espai entre imatges */
+  justify-content: center;
+}
+.inventari-requadre04 {
+  display: inline-block;
+  /*padding: 10px 50px; 
+  margin: 20px 0;
+  background-color: #fff; /* Color de fons blanc */
+  border: 1px solid #ddd; /* Borde suau */
+  border-radius: 4px; /* Cantonades arrodonides */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Ombra suau */
+}
+.navbarx {
+  position: fixed;
+  top: 260px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 300px; 
+  overflow-y: auto; 
+  
+}
+
+.brand-title204RG {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #343a40;
+  text-align: center;
+  display: block;
+  margin-left: 0;
+}
+  
+.P04RG {
+  /*display: flex;
+  align-items: center; /* Centra verticalment el text */
+/*  justify-content: flex-start;  Col·loca el text a l'esquerra (o utilitza 'center' si vols centrat) */
+  margin: 0; /* Elimina espais innecessaris */
+  padding: 0; /* Elimina espais innecessaris */
+}
+
+/* Estils generals per al Navbar */
+.SVNavbar04R {
+  background-color: #f8f9fa; /* Fons clar per al navbar */
+  padding: 10px 0; /* Espai dins del navbar */
+}
+
+/* Estils per la contenidor de la fila */
+.grid-container04RR {
+  display: grid;
+ grid-template-columns: repeat(6, 1fr); /* 6 columnes iguals */
+  gap: 4px; /* Espai entre imatges */
+  justify-content: center;
+}
+
+.grid-container04R > div:hover {
+  transform: translateY(-5px); /* Petita animació al passar el ratolí */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2); /* Ombra més marcada */
+}
+
+/* Ajustaments per a pantalles petites (mòbils) */
+@media (max-width: 576px) {
+  .grid-container04RR {
+     
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+  }
+
+ 
+  .SVNavbar04RR {
+    padding: 8px 0; /* Reduïm el padding del navbar a pantalles petites */
+  }
+
+  .grid-container04RR > div {
+    padding: 10px; /* Menys padding a les cel·les en dispositius mòbils */
+  }
+}
+
+
+
+ .contenidor-principalKpr {
+  display: flex;
+  flex-direction: column; /* Col·loca els elements en una columna */
+  gap: 2px; /* Espai entre cada apartat */
+}
+.P03-cap2pr {  
+  display:flex;  
+  flex-wrap: wrap;
+  flex-direction: row;  
+  justify-content: space-between;  
+  background-color: #d3d3d3;
+  border-radius: 5px;
+  border: 4px solid rgb(25, 25, 26); 
+  margin: 10px;  
+}
+.P03-lin1pr {
+  text-align: left;
+  font-size:small;
+  margin: 5px;
+  font-weight: bold;
+}
+
+ 
+.Icustom-radiospr {
+  display: flex;
+  gap: 20px; /* més espai entre opcions */
+  align-items: center;
+  flex-wrap: wrap; /* permet passar a la línia següent si cal */
+}
+
+.nom-text-radiospr {
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.contenidor-flex-radiospr {
+  display: flex;
+  flex-direction: column;
+  align-items: center;     /* Centra els fills horitzontalment */
+  text-align: center;      /* Centra el text (com "Opcions") */
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.contenidor-centralitzat {
+  max-width: 600px;   /* O el que tu vulguis: 700px, 80%, etc. */
+  margin: 0 auto;     /* Centra horitzontalment */
+  padding: 20px;      /* Espai interior opcional */
+  box-sizing: border-box;
+}
+.BTablaP2-cod {
+      font-size: 0.5rem; 
+      width: 6px;
+     font-weight: bold;    
+    }  
+.BTablaP2-nom {
+      font-size: 0.5rem; 
+      width: 80px;
+      font-weight: bold;      
+    }  
+.BTablaP2-data {
+      font-size: 0.5rem; 
+      width: 10px;
+    /*  font-weight: bold; */     
+    } 
+.BTablaP2-num {
+      font-size: 0.5rem; 
+      width: 10px;
+      font-weight: bold;      
+    }
+.BTablaP2-tip {
+      font-size: 0.8rem; 
+      width: 10px;
+      font-weight: bold;      
+}
+.BTablaP2-sit {
+      font-size: 0.8rem; 
+      width: 10px;
+      font-weight: bold;      
+}
+.situacio-H {
+  color: #f0e328; /* groc per Històric */
+  font-weight: bold;
+}
+
+.situacio-A {
+  color: #5cb85c; /* verd per Actiu */
+  font-weight: bold;
+}
+
+.situacio-S {
+  color: #7660f1; /* taronja per Sol·licitud */
+  font-weight: bold;
+}
+.table-responsiveP2 {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+

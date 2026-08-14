@@ -1,0 +1,271 @@
+.SVNavbar {
+  background-color: #f8f9fa;
+  margin-left: 50px;
+  margin-right: 50px;
+  
+}
+.center-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    height: 100vh;
+}
+.brand-title {  
+  font-size: 2rem;
+  font-weight: bold;
+  color: black;
+  text-align: center;
+  display: inline-block;
+  margin-left: 50px;
+}
+.brand-title2 {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: #343a40;
+    text-align: center;
+    display: block;
+    margin-left: 0;
+  }
+
+.brand-title3 {
+  font-size: 1rem;
+  font-weight: bold;
+  color: #6c757d;
+  display: block;
+  margin-left: 0;
+  text-align:left;
+}
+.image-text-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin: 0 4px;
+}
+
+.P01-logo {
+  width: 25%;
+  height: auto;
+  max-height: 50vh;
+  border-radius: 5px;
+  box-sizing: border-box;
+  
+}
+
+.P05M-buto {
+  width: 100%;
+  background-color: #007bff;
+  color: white;
+}
+.nav-link.border:hover {
+    background-color: #cddceb; 
+  }
+  
+  @media (max-width: 768px) {
+    .SVNavbar {
+      padding: 10px;
+    }
+  
+    .brand-title, .brand-title3 {
+      font-size: 14px;
+      text-align: center;
+      display: block;
+    }
+    
+    .brand-title2 {
+      font-size: 16px;
+      text-align: center;
+    }
+  }
+  
+  @media (max-width: 576px) {
+    .card {
+      width: 100%;
+      margin: auto;
+    }
+  
+    .form-control {
+      font-size: 14px;
+      padding: 10px;
+    }
+  
+    .boton-redCorporative {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+    }
+  }
+  
+  body {
+    overflow-x: hidden;
+  }
+  
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+  
+  .custom-logout-btn {
+    background: linear-gradient(135deg, #585959, #003c80);
+    border: none;
+    color: white;
+    font-size: 18px;
+    padding: 12px 24px;
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+
+
+.custom-logout-btn:hover {
+    background: linear-gradient(135deg, #004494, #002f66);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transform: scale(1.05);
+}
+  .custom-logout-btn i {
+    font-size: 20px;
+  }
+  .custom-logout-btnS {
+   background-color: #28a745; /* Verd Bootstrap */
+   border-color: #28a745;
+    border: none;
+    color: white;
+    font-size: 18px;
+    padding: 12px 24px;
+    border-radius: 4px;
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+.custom-logout-btnS:hover {
+   background: linear-gradient(135deg, #1eae1e, #05af1c);
+   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);    
+   transform: scale(1.05);
+}
+ .custom-logout-btnS i {
+    font-size: 20px;
+  }
+  .fotos_cos {
+    width: 80%;
+    height: auto;
+    max-width: 200px; /* Màxima amplada desitjada */
+    object-fit: cover;
+    margin-right: 10px;
+  }
+/*  
+ 
+  .fotos_cos {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+  }
+  */
+  .brand-title3 {
+    margin-top: 0.5rem;
+    font-weight: bold;
+    color: #333;
+  }
+  .category-button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: none;
+    background-color: transparent;
+    transition: transform 0.2s;
+    justify-content: center;
+  }
+  
+  .category-button:hover {
+    transform: scale(1.05);
+  }
+  
+  .fotos_cos {
+    width: 80px;
+    height: 80px;
+    object-fit: cover;
+  }
+ 
+  .navbarx {
+    position: fixed;
+    top: 260px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400%;
+    height: 300px; 
+    /*overflow-y: auto;*/ 
+    
+  }
+  .inventari-requadreH {
+    margin-left: 2%; 
+    display: flex;          /*   Activa flexbox */
+    justify-content: center; /* Centra horitzontalment */
+    align-items: center;     /* Centra verticalment si cal */
+    width: 100%;             /* Fa que ocupi tot l'ample */
+    text-align: center;      /* Centra el text */
+    padding: 10px;           /* Espai interior per millorar l'estètica */
+    background-color: #f8f9fa; /* Color de fons suau (opcional) */
+    border-radius: 8px;      /* Cantonades arrodonides */
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* Ombra suau */
+  }
+  .custom-container {
+    max-width: 1000px;  /* Redueix l'ample màxim del contenidor */
+    width: 90%;        /* Fa que sigui responsiu sense ocupar tota la pantalla */
+    margin: 0 auto;    /* Centra l'element */
+  }
+  .small-buttonx {
+    font-size: 20px; /* Redueix la mida del text */
+    padding: 4px 8px; /* Redueix els espais interns */
+    height: 30px; /* Fa que el botó sigui més baix */
+    line-height: 1;
+  }
+/*        ensenya fotos al comensar  **** */
+  .galeria-container {
+    display: flex;
+    justify-content: center;
+    padding: 5px;
+  }
+  
+  .galeria {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 1200px;
+  }
+  
+  .foto {
+    width: 100%;
+    height: 50px;     
+    border-radius: 5px;
+    object-fit: cover;
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .foto:hover {
+    transform: scale(1.20);
+  }
+  
+  /* Estils per a dispositius mòbils */
+  @media (max-width: 768px) {
+    .galeria {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .galeria {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  .foto-nom {
+    margin-top: 4px;
+    font-size: 8px;
+    color: #333;
+    text-align: center;
+  }

@@ -1,0 +1,57 @@
+import React, { useRef, useEffect, useState } from "react";
+//
+import { findAllByTestId } from '@testing-library/react';
+import {exportarPDF} from '../Backups/ExportarPDF';
+import jsPDF from "jspdf";
+import html2canvas from "html2canvas";
+//
+const pdfRef = useRef();
+const [loading, setLoading] = useState(false);
+const [imatgesOK, setImatgesOK] = useState(false);
+const [progress, setProgress] = useState(0);
+//
+const exportar_a_PDF = async () => {
+        let Informe = 'Informe 01'
+        const nom = window.prompt(
+            "Introdueix el nom del fitxer PDF:",
+              Informe
+            );
+        if (nom === null) return;
+
+        const nomFinal = (nom.trim() || "Informe")
+            .replace(/[<>:"/\\|?* ]+/g, "_");
+
+      setLoading(true);
+      let progressx = 0;
+      const interval = setInterval(() => {
+          progressx = Math.min(progressx + 1, 90);
+          setProgress(progressx);
+      }, 25);  // ajustar com mesnys  mes temps 
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      exportarPDF(pdfRef.current, nomFinal);
+      clearInterval(interval);
+      setProgress(100);
+      setLoading(false);
+  };
+
+  //
+       {data.length < 200 && parts === 2 && loading === false && (                 
+                   <Button className="mb-2"
+                                 disabled={!imatgesOK}  
+                                 variant="success"
+                                 size="sm"
+                                 onClick={exportar_a_PDF}
+                                 >
+                                 Generar PDF
+                   </Button> 
+                  )}
+                  {loading && (
+                <>
+                  <progress value={progress} max={100} style={{ width: 300 }} />
+                   <span> {progress}%</span>
+                </>
+                )}
+
+   <div ref={pdfRef}> 
+              .................
+   </div>

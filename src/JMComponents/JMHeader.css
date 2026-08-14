@@ -1,0 +1,58 @@
+.inventari-requadreH {
+    margin-left: 2%; 
+    display: flex;          /*   Activa flexbox */
+    justify-content: center; /* Centra horitzontalment */
+    align-items: center;     /* Centra verticalment si cal */
+    width: 100%;             /* Fa que ocupi tot l'ample */
+    text-align: center;      /* Centra el text */
+    padding: 10px;           /* Espai interior per millorar l'estètica */
+    background-color: #f8f9fa; /* Color de fons suau (opcional) */
+    border-radius: 8px;      /* Cantonades arrodonides */
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1); /* Ombra suau */
+  }
+  /* Estil per la navbar */
+.SVNavbarH {
+  height: 60px; /* Alçada reduïda de la barra de navegació */
+  padding: 0; /* Elimina el padding extra */
+  background-color: #f8f9fa; /* Color de fons lleuger */
+  display: flex;
+  align-items: center; /* Centra el contingut verticalment */
+}
+
+/* Estil per a la marca (logo i text) */
+.SVNavbarH .d-flex {
+  display: flex;
+  align-items: center; /* Centra els elements verticalment */
+  justify-content: center; /* Centra els elements horitzontalment */
+  flex-direction: row; /* Alinea el text i logo en fila */
+  gap: 8px; /* Afegim un espai entre els elements */
+}
+
+/* Imatge de la marca */
+.SVNavbarH img {
+  width: 20px;
+  height: 20px;
+}
+
+/* Estils per al text de la marca */
+.brand-title3H {
+  font-size: 18px;
+  font-weight: bold;
+  color: #333; /* Color més fosc per al text */
+  margin-right: 10px; /* Espai entre el text i els elements de la marca */
+}
+
+/* Estils del nom de l'usuari */
+.brand-title3H.usuari {
+  font-size: 16px;
+  font-weight: normal;
+  color: #666; /* Color més suau per al nom de l'usuari */
+  display: flex;
+  align-items: center; /* Centra el text */
+}
+
+/* En cas que el nom de l'usuari estigui disponible */
+.brand-title3H.usuari span {
+  font-size: 14px;
+  color: #555;
+}
