@@ -6,8 +6,8 @@ import { collection, getDocs } from 'firebase/firestore';
 import { storageCar, db } from '../firebaseLoc';
 import { useNavigate } from "react-router-dom";
 import JMHeader from "./JMHeader";
-import { LazyLoadImage } from 'react-lazy-load-image-component';
-import { TiPen } from "react-icons/ti";
+import { LazyLoadImage } from 'react-lazy-load-image-component'; 
+import Benrera from '../JMGlobal/Benrera';
 
 function JMPrestecC() {
   const [usuari, setUsuari] = useState(localStorage.getItem('PassMailP') || '');
@@ -20,28 +20,10 @@ function JMPrestecC() {
   const [xnum, setXnum] = useState(0);
   const [xopc, setXopc] = useState('A');
   const [demorat, setDemorat] = useState(false);
-  const [grup, setGrup] = useState('En préstec');
-  
   const [isLoading, setIsLoading] = useState(false);
   const removeAccents = (str) => {
     return str.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   };
-useEffect(() => {
-    fetchFirestoreData();
-    const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    };
-    window.history.pushState({ preventExit: true }, '');
-    window.addEventListener('popstate', anularReturn);
-    return () => {
-      window.removeEventListener('popstate', anularReturn);
-      window.history.replaceState(null, '');
-    };
-  }, [navigate]);
-
   useEffect(() => {
   const fetchData = async () => {
     try {
@@ -233,7 +215,7 @@ useEffect(() => {
   const Sacabat = () => {
     navigate('/Generic04P');
   };
-  
+  Benrera(Sacabat);
   return (
     <>
       <JMHeader />

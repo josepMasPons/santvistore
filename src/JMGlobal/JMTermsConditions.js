@@ -1,8 +1,14 @@
 import { Card, Button, Container } from "react-bootstrap";
 import { useNavigate } from "react-router-dom";
 import React, { useState, useEffect } from "react";
+import Benrera from "./Benrera";
 function JMTermsConditions() {
   const navigate = useNavigate();
+  
+  function Sacabat() {
+    navigate('/JMLogin');
+  }   
+ Benrera(Sacabat);
 return (
     <Container className="d-flex justify-content-center align-items-center mt-4">
       <Card className="shadow-lg p-4" style={{ maxWidth: "800px", width: "100%" }}>
@@ -68,7 +74,7 @@ return (
           <hr />
 
           <div className="text-center">
-            <Button variant="danger" onClick={() => navigate('/JMLogin')}>
+            <Button variant="danger" onClick={Sacabat}>
               Tornar
             </Button>
           </div>

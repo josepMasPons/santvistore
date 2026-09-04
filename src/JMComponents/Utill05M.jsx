@@ -34,10 +34,8 @@ import { doc, updateDoc, deleteDoc,
           limit  } from 'firebase/firestore'; 
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
-import { FaSlidersH } from 'react-icons/fa';
-import { FaHeartPulse } from 'react-icons/fa6';
-import { BsDatabaseDown } from 'react-icons/bs';
-import { PiThermometerSimpleFill } from 'react-icons/pi';
+import Benrera from '../JMGlobal/Benrera';
+
 export default function Vestuari05M() {
   const navigate=useNavigate();
   const [primer, setPrimer] = useState('99000'); 
@@ -189,27 +187,10 @@ export default function Vestuari05M() {
       };
       fetchAllMedia(); 
     }, []);   
-  useEffect(() => {
-     const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-     window.history.pushState({preventExit: true},'');
-     window.addEventListener('popstate',anularReturn);
-     return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-  }, [navigate]);
  const grups = [media.grup1];
- const canviQuant = (event) => {
-  
-    setNquant(event.target.value)   
-  
+ const canviQuant = (event) => {  
+    setNquant(event.target.value)    
 };
-
 const modiDoc = async () => {
     const data = new Date();
     const any = data.getFullYear();
@@ -287,27 +268,11 @@ const csvCollection = collection(db, 'SantviLog');
     console.error('Error al modificar el document:', error);
   }
 };
-const canviMides = (event) => {
-  setNmides(event.target.value); 
-}; 
-const canviColor = (event) => {
-  setNcolor(event.target.value); 
-}; 
-const canvihdn = (event) => {
-  setNhdn(event.target.value); 
-}; 
+
 const canviNotes = (event) => {
   setNnotes(event.target.value); 
 }; 
-const canviObservacions = (event) => {
-  setNobservacions(event.target.value); 
-};
-const canviObres = (event) => {
-  setNobres(event.target.value); 
-}; 
-const canviUbic = (event) => {
-  setNubic(event.target.value); 
-}; 
+
 const canviNom = (event) => {
   setNnom(event.target.value); 
 }; 
@@ -397,42 +362,7 @@ const uploadImage = async () => {
     console.error('Error al redimensionar la imatge:', error);
   }
 };
-const toggleMenuG = () => {
-  setIsOpenG(!isOpenG);
-}  
-const DmenuG = (optionG) => {
-  setSelectedG(optionG);
-  setIsOpenG(false);
-  setNhdn(optionG)
-  console.log('seleccionat GÈNERE- '+ optionG);
-}
-const toggleMenuC = () => {
-  setIsOpenC(!isOpenC);
-}  
-const DmenuC = (optionC) => {
-  setSelectedC(optionC);
-  setIsOpenC(false);
-  setNcolor(optionC);
-  console.log('seleccionat  COLOR- '+ optionC);
-}
-const toggleMenuD = () => {
-  setIsOpenD(!isOpenD);
-}  
-const DmenuD = (optionD) => {
-  setSelectedD(optionD);
-  setIsOpenD(false);
-  setNdibuix(optionD);
-  console.log('seleccionat DIBUIX -'+optionD);
-}
-const toggleMenuT = () => {
-    setIsOpenT(!isOpenT);
-}  
-const DmenuT = (optionT) => {
-  setSelectedT(optionT);
-  setIsOpenT(false);
-  setNmides(optionT);
-  console.log('seleccionat Talla -'+optionT);
-}
+
 const handleChange = (event) => {
   // Converteix la lletra a majúscula
   setSelectedE(event.target.value.toUpperCase());
@@ -459,15 +389,6 @@ const DmenuZ = (optionZ) => {
   setIsOpenZ(false);
   setNobres(optionZ);
   console.log('seleccionat UTILITZACIÓ -'+optionZ);
-}
-const toggleMenuE = () => {
-    setIsOpenE(!isOpenE);
-}  
-const DmenuE = (optionE) => {
-  setSelectedE(optionE);
-  setIsOpenE(false);
-  setNsubgrup(optionE);
-  console.log('seleccionat ELEGÀNCIA -'+optionE);
 }
 const toggleMenuA = () => {
   setIsOpenA(!isOpenA);
@@ -500,21 +421,16 @@ const categoriesR = [
   { name: 'Pastorets',          image: Upastor },
   { name: 'Altre',              image: Ualtres },
 ];
-
-
 const handlePantallaChange = (ident) => {
   if (nnom != '') {
-    setNgrup(ident);
-  
+    setNgrup(ident);  
       setSalta(20);
   }
 }
-
 const enrere20 = () => {
   setSalta(0);
 } 
-
-const sacabat = () => {
+const Sacabat = () => {
   navigate('/Generic04'); 
 };
 const VerifBaixa = () => {
@@ -522,10 +438,8 @@ const VerifBaixa = () => {
   setEliminI(null);
 }
 const VerifReg = () => {
-  setShowModalRegA(false);
- 
+  setShowModalRegA(false); 
 }
-
 const confirmarBaixa = () => {
   if (eliminI) {
     deleteImage(eliminI);
@@ -584,14 +498,12 @@ const marcarImatgeReg = () => {
  const marcarImatgeRegV = () => {
   setNobservacionsOld(nobservacions);
   //console.log(' antic - ', nobservacions)
-  setShowModalRegVV(true);
- 
+  setShowModalRegVV(true); 
 }
 const VerifRegVNo = () => {
   //console.log('Nou - ', nobservacionsOld)
   setNobservacions(nobservacionsOld);  
-  setShowModalRegVV(false);
- 
+  setShowModalRegVV(false); 
 }
 const ValidarRevis = async () => {
   const dataC = new Date();
@@ -667,10 +579,9 @@ const csvCollection = collection(db, 'SantviLog');
      }).catch((error) => {
        console.error('Error al guardar dades a Firestore:', error);
      });  
-
-  //setShowModalReg(false);
  };
-return (
+   Benrera(Sacabat);
+ return (
   <>
    <JMHeader /> 
    {/*  capsalera genèrica   ------------------------------------*/}   
@@ -700,7 +611,7 @@ return (
                           variant="warning"
                           size='sm'
                           type='button'                                    
-                          onClick={sacabat}>
+                          onClick={Sacabat}>
                         enrere  
                  </Button> 
           </div>  
@@ -895,7 +806,7 @@ return (
                    variant="warning"
                    size='sm'
                     type='button'
-                    onClick={sacabat}>                              
+                    onClick={Sacabat}>                              
                       Enrere 
        </Button>  
        <Button className="mb-2" 

@@ -11,7 +11,6 @@ import Maquillatge     from "../imatges/maquillatge.jpg";
 import Utils           from "../imatges/imatge06.jpg";
 import Utillatge       from "../imatges/U-01.jpg";
 import Lleure          from "../imatges/imatge05.jpg";
-
 import JMHeader from "./JMHeader";
 import { doc, updateDoc, deleteDoc,
           getDoc, setDoc,
@@ -20,10 +19,8 @@ import { doc, updateDoc, deleteDoc,
           limit  } from 'firebase/firestore'; 
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
-import { FaSlidersH } from 'react-icons/fa';
-import { FaHeartPulse } from 'react-icons/fa6';
-import { BsDatabaseDown } from 'react-icons/bs';
-import { PiThermometerSimpleFill } from 'react-icons/pi';
+import Benrera from '../JMGlobal/Benrera';
+
 export default function Taller05M() {
   const navigate=useNavigate();
   const [primer, setPrimer] = useState('99000');
@@ -176,20 +173,6 @@ export default function Taller05M() {
       };
       fetchAllMedia(); 
     }, []);   
-  useEffect(() => {
-     const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-     window.history.pushState({preventExit: true},'');
-     window.addEventListener('popstate',anularReturn);
-     return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-  }, [navigate]);
  const grups = [media.grup1];
  const canviQuant = (event) => {
   
@@ -274,31 +257,12 @@ const csvCollection = collection(db, 'SantviLog');
     console.error('Error al modificar el document:', error);
   }
 };
-const canviMides = (event) => {
-  setNmides(event.target.value); 
-}; 
-const canviColor = (event) => {
-  setNcolor(event.target.value); 
-}; 
-const canvihdn = (event) => {
-  setNhdn(event.target.value); 
-}; 
 const canviNotes = (event) => {
   setNnotes(event.target.value); 
-}; 
-const canviObservacions = (event) => {
-  setNobservacions(event.target.value); 
-};
-const canviObres = (event) => {
-  setNobres(event.target.value); 
-}; 
-const canviUbic = (event) => {
-  setNubic(event.target.value); 
 }; 
 const canviNom = (event) => {
   setNnom(event.target.value); 
 }; 
-
 const deleteImage = async (imageName) => {
   try {
     const storageRef = refCar(storageCar, `santviStore/${localStorage.getItem('M_ident')}/${c02}-${c01}/${imageName}`);
@@ -312,8 +276,7 @@ const deleteImage = async (imageName) => {
 };
 const handleFileChange = (event) => {
   const selectedFile = event.target.files[0];
-  setFileA(selectedFile);
-  
+  setFileA(selectedFile);  
 };
 // *******  fer l'imatge mes petita i menys pesant **************
 const resizeImage = async (file, maxWidth, maxHeight) => {
@@ -384,42 +347,6 @@ const uploadImage = async () => {
     console.error('Error al redimensionar la imatge:', error);
   }
 };
-const toggleMenuG = () => {
-  setIsOpenG(!isOpenG);
-}  
-const DmenuG = (optionG) => {
-  setSelectedG(optionG);
-  setIsOpenG(false);
-  setNhdn(optionG)
-  console.log('seleccionat GÈNERE- '+ optionG);
-}
-const toggleMenuC = () => {
-  setIsOpenC(!isOpenC);
-}  
-const DmenuC = (optionC) => {
-  setSelectedC(optionC);
-  setIsOpenC(false);
-  setNcolor(optionC);
-  console.log('seleccionat  COLOR- '+ optionC);
-}
-const toggleMenuD = () => {
-  setIsOpenD(!isOpenD);
-}  
-const DmenuD = (optionD) => {
-  setSelectedD(optionD);
-  setIsOpenD(false);
-  setNdibuix(optionD);
-  console.log('seleccionat DIBUIX -'+optionD);
-}
-const toggleMenuT = () => {
-    setIsOpenT(!isOpenT);
-}  
-const DmenuT = (optionT) => {
-  setSelectedT(optionT);
-  setIsOpenT(false);
-  setNmides(optionT);
-  console.log('seleccionat Talla -'+optionT);
-}
 const handleChange = (event) => {
   // Converteix la lletra a majúscula
   setSelectedE(event.target.value.toUpperCase());
@@ -447,18 +374,6 @@ const DmenuZ = (optionZ) => {
   setNobres(optionZ);
   console.log('seleccionat UTILITZACIÓ -'+optionZ);
 }
-const toggleMenuE = () => {
-    setIsOpenE(!isOpenE);
-}  
-const DmenuE = (optionE) => {
-  setSelectedE(optionE);
-  setIsOpenE(false);
-  setNsubgrup(optionE);
-  console.log('seleccionat ELEGÀNCIA -'+optionE);
-}
-const toggleMenuA = () => {
-  setIsOpenA(!isOpenA);
-}  
 const DmenuA = (optionA) => {
   setSelectedA(optionA);
   setIsOpenA(false);
@@ -472,8 +387,6 @@ const categoriesR = [
   { name: 'Utillatge Magatzem', image: Utillatge},
   { name: 'Lleure',             image: Lleure},
 ];
-
-
 const handlePantallaChange = (ident) => {
   if (nnom != '') {
     setNgrup(ident);
@@ -481,12 +394,7 @@ const handlePantallaChange = (ident) => {
       setSalta(20);
   }
 }
-
-const enrere20 = () => {
-  setSalta(0);
-} 
-
-const sacabat = () => {
+const Sacabat = () => {
   navigate('/Generic04'); 
 };
 const VerifBaixa = () => {
@@ -494,10 +402,8 @@ const VerifBaixa = () => {
   setEliminI(null);
 }
 const VerifReg = () => {
-  setShowModalRegA(false);
- 
+  setShowModalRegA(false); 
 }
-
 const confirmarBaixa = () => {
   if (eliminI) {
     deleteImage(eliminI);
@@ -544,7 +450,6 @@ const ConfirmarBaixaReg = async () => {
     setShowModalRegA(false);
     navigate('/Generic04');
    }
-
 const marcarImatge = (nom) => {
   setEliminI(nom); 
   setShowModal(true);
@@ -638,10 +543,9 @@ const csvCollection = collection(db, 'SantviLog');
       // console.log('Dades guardades a Firestore');
      }).catch((error) => {
        console.error('Error al guardar dades a Firestore:', error);
-     });  
-
-  //setShowModalReg(false);
+     }); 
  };
+ Benrera(Sacabat);
 return (
   <>
    <JMHeader /> 
@@ -672,7 +576,7 @@ return (
                           variant="warning"
                           size='sm'
                           type='button'                                    
-                          onClick={sacabat}>
+                          onClick={Sacabat}>
                           enrere  
                  </Button> 
           </div>  
@@ -856,7 +760,7 @@ return (
                    variant="warning"
                    size='sm'
                     type='button'
-                    onClick={sacabat}>                              
+                    onClick={Sacabat}>                              
                       Enrere 
        </Button>  
        <Button className="mb-2" 

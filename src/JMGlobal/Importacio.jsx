@@ -5,6 +5,7 @@ import { db } from "../firebaseLoc";
 import { collection, writeBatch, doc, getDocs, } from 'firebase/firestore';
 import { Button } from "react-bootstrap";
 import { emoji } from "./emoji";
+import Benrera from "./Benrera";
 
 const Importacio = () => {
   const navigate=useNavigate();
@@ -183,9 +184,11 @@ useEffect(() => {
   };
   fetchColeccio();
    }, []);
-
- 
-  return (
+ function Sacabat() {        
+     navigate('/Backup');
+  }
+  Benrera(Sacabat);
+   return (
     <div>
        
         <div className="mt-3 text-center">
@@ -195,7 +198,7 @@ useEffect(() => {
                     className="mb-2"
                     variant="warning"
                     size="sm"
-                    onClick={() => navigate("/Backup")}
+                    onClick={Sacabat}
                   >
                          Final programa
                   </Button>
@@ -303,7 +306,7 @@ useEffect(() => {
                     className="mb-2"
                     variant="warning"
                     size="sm"
-                    onClick={() => navigate("/Backup")}
+                    onClick={Sacabat}
                   >
                          Final programa
                   </Button>

@@ -10,7 +10,6 @@ import Maquillatge     from "../imatges/maquillatge.jpg";
 import Utils           from "../imatges/imatge06.jpg";
 import Utillatge       from "../imatges/U-01.jpg";
 import Lleure          from "../imatges/imatge05.jpg";
-
 import JMHeader from "./JMHeader";
 import { doc, updateDoc, 
           getDoc, setDoc,
@@ -20,6 +19,8 @@ import { doc, updateDoc,
  
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
+import Benrera from '../JMGlobal/Benrera';
+
 export default function Taller05A() {
   const navigate=useNavigate();
 
@@ -167,19 +168,7 @@ export default function Taller05A() {
         }
       };    
       fetchAllMediaI(); 
-    const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-     window.history.pushState({preventExit: true},'');
-     window.addEventListener('popstate',anularReturn);
-     return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-  }, [navigate]); 
+   }, []); 
   const grups = [media.grup1];
   const handleSelect = (selectedIndex) => { 
     setUrlw(elements[selectedIndex].url);    
@@ -285,33 +274,18 @@ const altaDoc = async () => {
     console.error('Error en crear el document:', error);
   }
 };
-const canviMides = (event) => {
-  setNmides(event.target.value); 
-}; 
-const canviColor = (event) => {
-  setNcolor(event.target.value); 
-}; 
+
 
 const canviNotes = (event) => {
   setNnotes(event.target.value); 
 }; 
-
-const canviObres = (event) => {
-  setNobres(event.target.value); 
-}; 
-const canviUbic = (event) => {
-  setNubic(event.target.value); 
-}; 
 const canviNom = (event) => {
   setNnom(event.target.value); 
-}; 
-
-
+};
 const handleFileChange = (event) => {
   const selectedFile = event.target.files[0];
   setFile(selectedFile);
   setSaltaA(1);
-  //uploadImage();
 };
 // *******  fer l'imatge mes petita i menys pesant **************
 const resizeImage = async (file, maxWidth, maxHeight) => {
@@ -382,32 +356,11 @@ const uploadImage = async () => {
     console.error('Error al redimensionar la imatge:', error);
   }
 };
-const toggleMenuC = () => {
-  setIsOpenC(!isOpenC);
-}  
 const DmenuC = (optionC) => {
   setSelectedC(optionC);
   setIsOpenC(false);
   setNcolor(optionC);
   console.log('seleccionat  COLOR- '+ optionC);
-}
-const toggleMenuD = () => {
-  setIsOpenD(!isOpenD);
-}  
-const DmenuD = (optionD) => {
-  setSelectedD(optionD);
-  setIsOpenD(false);
-  setNdibuix(optionD);
-  console.log('seleccionat DIBUIX -'+optionD);
-}
-const toggleMenuT = () => {
-    setIsOpenT(!isOpenT);
-}  
-const DmenuT = (optionT) => {
-  setSelectedT(optionT);
-  setIsOpenT(false);
-  setNmides(optionT);
-  console.log('seleccionat Talla -'+optionT);
 }
 const handleChange = (event) => {
   // Converteix la lletra a majúscula
@@ -419,7 +372,6 @@ const handleChange = (event) => {
 const toggleEditing = () => {
   setIsEditing(true);  // Activa l'edició quan es fa clic al botó
 };
-
 const toggleMenuU = () => {
     setIsOpenU(!isOpenU);
 }  
@@ -438,25 +390,6 @@ const DmenuZ = (optionZ) => {
   setNobres(optionZ);
   console.log('seleccionat conservació -'+optionZ);
 }
-const toggleMenuE = () => {
-    setIsOpenE(!isOpenE);
-}  
-const DmenuE = (optionE) => {
-  setSelectedE(optionE.toUpperCase());
-  setIsOpenE(false); 
-  setNsubgrup(optionE.toUpperCase());
-  console.log('seleccionat prestatgeria -'+optionE);
-};
-
-const toggleMenuA = () => {
-  setIsOpenA(!isOpenA);
-}  
-const DmenuA = (optionA) => {
-  setSelectedA(optionA);
-  setIsOpenA(false);
-  setNambient(optionA);
-  console.log('seleccionat Ambient -'+optionA);
-}
 const categoriesR = [
   { name: 'Vestuaris',          image: Vestuaris },
   { name: 'Maquillatge',        image: Maquillatge},
@@ -468,6 +401,7 @@ const categoriesR = [
 const sacabat = () => {
   navigate('/Generic04'); 
 };
+Benrera(sacabat);
 return (
   <>
    <JMHeader /> 

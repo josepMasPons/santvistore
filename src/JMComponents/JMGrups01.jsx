@@ -16,6 +16,7 @@ import { doc, updateDoc,
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
 import { CgNotes } from 'react-icons/cg';
+import Benrera from "../JMGlobal/Benrera";
 
 export default function JMGrups01() {
   const navigate=useNavigate();
@@ -86,20 +87,8 @@ export default function JMGrups01() {
         }
       };    
       fetchAllMediaI(); 
-      const anularReturn = (event) => {
-         event.preventDefault();
-         if (window.history.state && 
-             window.history.state.preventExit) {
-              navigate(0);
-          }
-      } 
-      window.history.pushState({preventExit: true},'');
-      window.addEventListener('popstate',anularReturn);
-      return () => {
-         window.removeEventListener('popstate',anularReturn);
-         window.history.replaceState(null,'');
-      }
-  }, [navigate]);
+    
+  }, []);
   const validateEmail = (valor) => {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     return emailRegex.test(valor);
@@ -302,7 +291,10 @@ export default function JMGrups01() {
     console.error('Error en crear el document:', error);
     }
   };
-  
+  function Sacabat() {    
+    navigate('/JMAltaKey');
+  }
+  Benrera(Sacabat);
   return ( 
     <>    
      <JMHeader />    
@@ -372,17 +364,7 @@ export default function JMGrups01() {
                          />
                         <br />
                    </div>
-                     {/* <div className="contenidor-flex">
-                          <div className="nom-text-radios">Opcions</div>     
-                          <textarea
-                             className="Icustom-textarea"
-                             value={xpassword}
-                             onChange={canviPaswword}                    
-                             rows="1"
-                          />
-                          <br />
-                         </div>  */ }            
-                    <br></br>
+                   <br></br>
                     <div className="P03-cap2 ">
                     <div className="P03-lin1">
                     <div className='contenidor-principalK'>
@@ -561,7 +543,7 @@ export default function JMGrups01() {
                  <Button className="mt-3 custom-logout-btn small-button" 
                      variant="light"
                      type='button'                                    
-                     onClick={()=> navigate('/JMAltaKey')}>
+                     onClick={Sacabat}>
                      <i className="fas fa-sign-out-alt">
                      </i>  
                          Enrere

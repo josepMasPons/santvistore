@@ -5,7 +5,6 @@ import { collection, getDocs } from 'firebase/firestore';
 import { ref as refCar, listAll, getDownloadURL } from 'firebase/storage'; 
 import { storageCar, db } from '../firebaseLoc'; 
 import logoSV from "../assets/logoSV.png"; 
-
 import foto01     from "../imatges/imatge01.jpg";
 import foto02     from "../imatges/maquillatge.jpg";
 import foto03     from "../imatges/imatge06.jpg";
@@ -14,6 +13,7 @@ import foto05     from "../imatges/imatge05.jpg";
 import { useNavigate } from "react-router-dom";
 import "./JMLogin.css";
 import JMHeader from "./JMHeader";
+import Benrera from "../JMGlobal/Benrera";
 
 function JMCos() {
   const [roba,   setRoba]   = useState('X');
@@ -22,27 +22,6 @@ function JMCos() {
   const [taller, setTaller] = useState('X');
   const [util,  setUtil]    = useState('X');
   const navigate=useNavigate();
-   useEffect(() => {
-    const anularReturn = (event) => {
-      event.preventDefault();
-
-       // 1.- evita que el butó enrere et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-       // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-       // 3.- Gestiona events del butó enrere
-    window.addEventListener('popstate',anularReturn);
-       // 4.- Neteja 
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-   }, [navigate]);
-    //************************************************** */
- 
   const handlePantallaChange = (ident) => {
        //localStorage.setItem('M_ident2', 'T');
     if(ident.charAt(0) === 'V') {
@@ -74,7 +53,11 @@ function JMCos() {
     ...(tecnic === 'X' ? [{ name: 'Útils',          image: foto03 }] : []),
     ...(taller === 'X' ? [{ name: 'Utill.Magatzem', image: foto04 }] : []),
     ...(util   === 'X' ? [{ name: 'Lleure',         image: foto05 }] : []),
-  ];
+  ]; 
+  function Sacabat() {    
+    navigate('/JMCos');
+  }
+   Benrera(Sacabat);
  return (
   <>
     <JMHeader />
@@ -118,7 +101,7 @@ function JMCos() {
                 className="mb-2"
                 variant="warning"
                 size='sm'
-                onClick={() => navigate('/JMCos')}
+                onClick={Sacabat}
               >    
                  Enrere
               </Button>

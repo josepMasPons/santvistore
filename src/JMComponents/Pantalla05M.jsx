@@ -11,8 +11,9 @@ import { LazyLoadImage } from 'react-lazy-load-image-component';
 import { doc, updateDoc,deleteDoc, } from 'firebase/firestore'; 
 import { deleteObject } from 'firebase/storage'; 
 import JMHeader from "./JMHeader";
-import { useBootstrapMinBreakpoint } from 'react-bootstrap/esm/ThemeProvider';
 import { useNavigate } from 'react-router-dom';
+import Benrera from '../JMGlobal/Benrera';
+
 export default function Pantalla05() {  
   const navigate=useNavigate();
   const [qfotos, setQfotos] = useState(0);
@@ -146,35 +147,13 @@ export default function Pantalla05() {
       //console.log('grup 1 '+ grup1Path);
     };
     fetchAllMedia(); 
-    //************************************** 
-    const anularReturn = (event) => {
-      event.preventDefault();
-
-       // 1.- evita que el butó enrere et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-       // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-       // 3.- Gestiona events del butó enrere
-    window.addEventListener('popstate',anularReturn);
-       // 4.- Neteja 
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-    //************************************************ 
-     
-  }, [navigate]);  
+  }, []);  
   useEffect(() => {
     if (suprimir)  {
      baixatotal();
      navigate('/Pantalla04');
     }
   }, [suprimir]);
-
-
   const baixatotal = async () => {    
     try {
        const docRef = doc(db, 'SantviStore', 'santviStore_'+c00);     
@@ -204,9 +183,8 @@ export default function Pantalla05() {
     setEntrarModal(false);
     navigate('/Pantalla05');
   }
-    const sacabat = () => {
-      console.log('butó clicat ......')
-    navigate('/Pantalla05');
+    const Sacabat = () => {
+      navigate('/Pantalla05');
   }
   const actualitzar2 = async () => {
     actualitzar();
@@ -358,6 +336,7 @@ const uploadImage = () => {
 }
 );
 };
+Benrera(Sacabat);
 return (
   <>
   <JMHeader/>
@@ -487,7 +466,7 @@ return (
                      variant="warning"
                      size='sm'
                      type='button'
-                     onClick={sacabat}>
+                     onClick={Sacabat}>
                         Enrere
                  </Button>
                 {modificacions && (

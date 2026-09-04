@@ -9,6 +9,7 @@ import JMHeader from "./JMHeader";
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import { FaLess, FaLessThan, FaSlideshare } from "react-icons/fa6";
 import { FaSlidersH } from "react-icons/fa";
+import Benrera from "../JMGlobal/Benrera";
 
 function JMPrestec() {
   const [usuari, setUsuari] = useState(localStorage.getItem('PassMail') || '');
@@ -41,21 +42,7 @@ useEffect(() => {
   if(xopc === 'H') {setGrup('ja tancats (Històric)')}
 }, [xopc]);
 
-  useEffect(() => {
-    fetchFirestoreData();
-    const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    };
-    window.history.pushState({ preventExit: true }, '');
-    window.addEventListener('popstate', anularReturn);
-    return () => {
-      window.removeEventListener('popstate', anularReturn);
-      window.history.replaceState(null, '');
-    };
-  }, [navigate]);
+ 
 
   useEffect(() => {
   const fetchData = async () => {
@@ -157,10 +144,6 @@ useEffect(() => {
   if (paraulax !== '') fetchData();
 
 }, [paraulax, xopc, demorat]);
-
-
-
-
  const fetchImages = async () => {
     setIsLoading(true); 
     let xx = xnum + 1;
@@ -272,13 +255,11 @@ useEffect(() => {
   };
 
   const Sacabat = () => {
-    navigate('/Generic04');
+    if (parts === 2) {setParts(1);
+    } else {
+      navigate('/Generic04');
+    }
   };
-
-  const Sacabat2 = () => {
-    setParts(1);
-  };
-
   function Paraula1(event) {
     setText(event.target.value);
   
@@ -293,7 +274,7 @@ useEffect(() => {
       setIsLoading(false);
     }
   }
-
+  Benrera(Sacabat);
   return (
     <>
       <JMHeader />
@@ -417,7 +398,7 @@ useEffect(() => {
                           className="mb-2"
                           variant="warning"
                           size='sm'
-                          onClick={Sacabat2}
+                          onClick={Sacabat}
                         >
                              Enrere
                         </Button>
@@ -486,7 +467,7 @@ useEffect(() => {
                           className="mb-2"
                           variant="warning"
                           size='sm'
-                          onClick={Sacabat2}
+                          onClick={Sacabat}
                         >
                            Enrere
                         </Button>

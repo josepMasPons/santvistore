@@ -1,4 +1,3 @@
-// --- REVISAT VERSIO 6   10/03/2025  ---------------
 import React, { useEffect, useState } from 'react';
 import { Form, Button, Container, Row, Col, Card} from "react-bootstrap";
 import "./Pantalla05.css";
@@ -15,6 +14,7 @@ import { doc, updateDoc,
           limit  } from 'firebase/firestore'; 
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
+import Benrera from '../JMGlobal/Benrera';
 
 export default function Pantalla05A() {
   const navigate=useNavigate();
@@ -146,28 +146,7 @@ export default function Pantalla05A() {
         }
       };    
       fetchAllMediaI(); 
-
-      //************************************** 
-    const anularReturn = (event) => {
-      event.preventDefault();
-
-       // 1.- evita que el butó enrera et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-       // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-       // 3.- Gestiona events del butó enrere
-    window.addEventListener('popstate',anularReturn);
-       // 4.- Neteja 
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-    //************************************************ 
-    
-  }, [navigate]); 
+  }, []); 
   const grups = [media.grup1];
   const handleSelect = (selectedIndex) => { 
     setUrlw(elements[selectedIndex].url);    
@@ -319,6 +298,10 @@ const uploadImage = () => {
 }
 );
 };
+ const Sacabat = () => { 
+     navigate('/Generic04')
+ };
+Benrera(Sacabat);
 return (
   <>
     <JMHeader />    
@@ -461,7 +444,7 @@ return (
                      variant="warning"
                      size='sm'
                      type='button'                                    
-                     onClick={()=> navigate('/Generic04')}>
+                     onClick={Sacabat}>
                       Enrere
                  </Button>                         
                  {salta === 0 && (

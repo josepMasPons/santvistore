@@ -1,4 +1,3 @@
-// --- REVISAT VERSIO 6   10/03/2025  ---------------
 import React, { useEffect, useState } from 'react';
 import { Form, Button, Container, Row, Col, Card} from "react-bootstrap";
 import "./Pantalla05.css";
@@ -9,6 +8,7 @@ import {storageCar, db } from '../firebaseLoc';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import JMHeader from "./JMHeader";
 import { useNavigate } from "react-router-dom";
+import Benrera from '../JMGlobal/Benrera';
  
 export default function Pantalla05() {
   const navigate=useNavigate();
@@ -119,30 +119,8 @@ export default function Pantalla05() {
       setMedia({ grup1});
       //console.log('grup 1 '+ grup1Path);
     };
-    fetchAllMedia();  
-
-    //************************************** 
-    const anularReturn = (event) => {
-      event.preventDefault();
-
-       // 1.- evita que el butó enrere et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-       // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-       // 3.- Gestiona events del butó enrere
-    window.addEventListener('popstate',anularReturn);
-       // 4.- Neteja 
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-    //************************************************ 
-    
-  }, [navigate]); 
- 
+    fetchAllMedia();     
+  }, []);  
   const grups = [media.grup1];
   const handleThumbnailClick = (selectedIndex) => {
     handleSelect(selectedIndex);
@@ -154,6 +132,10 @@ export default function Pantalla05() {
     
     const selectedType = elements[selectedIndex].type;
    };
+  const Sacabat = () => { 
+    navigate('/Generic04')
+  };
+  Benrera(Sacabat);
   return (
     <>
     <JMHeader/>
@@ -212,12 +194,7 @@ export default function Pantalla05() {
                            variant="warning"
                            size='sm'
                            type='submit'
-                           onClick={()=> {
-                            if(prestec === 'S') {
-                            navigate('/Generic04P')
-                            } else {
-                            navigate('/Generic04')
-                          }}}>
+                           onClick={Sacabat}>
                              Enrere
                </Button>
               {password.charAt(12) ==  'X' &&

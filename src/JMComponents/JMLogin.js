@@ -6,7 +6,9 @@ import { db } from '../firebaseLoc';
 import { useNavigate, useLocation } from "react-router-dom";
 import "./JMLogin.css";
 import JMHeader from "./JMHeader";
-import Versio from "../Backups/Versio";
+import Versio from "../JMGlobal/Versio";
+import Benrera from "../JMGlobal/Benrera";
+
 const JMLogin = () => { 
   const [data, setData] = useState([]);   
   const [email, setEmail] = useState(localStorage.getItem('PassMail') || '');
@@ -37,21 +39,7 @@ const JMLogin = () => {
           handleSubmitParam();
          }
   },[loading]);
-  useEffect(() => {    
-   const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    };
-    window.history.pushState({ preventExit: true }, '');
-    window.addEventListener('popstate', anularReturn);
-    return () => {
-      window.removeEventListener('popstate', anularReturn);
-      window.history.replaceState(null, '');
-    };
-  }, [navigate]);
-
+ 
   const validateEmail = (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(valor);
   useEffect(() => {
     const fetchData = async () => {
@@ -208,7 +196,10 @@ const normalizeString = (str) => {
       setEmailError('El correu no és vàlid (2)');
     }
   };
-
+  function Sacabat() {    
+   // navigate('/JMAltaKey');
+  } 
+  Benrera(Sacabat);
   return (
     <>
       <div>

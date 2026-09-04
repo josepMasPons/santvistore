@@ -1,5 +1,3 @@
-// --- REVISAT VERSIO 6   10/03/2025  ---------------
-//  *************** ESPECIFIC PER ROBA  **************
 import React, { useEffect, useState } from 'react';
 import {Button, Container, Modal, Row, Col, Card} from "react-bootstrap";
 import "./Pantalla05.css";
@@ -35,7 +33,6 @@ import Fmocador     from "../imatges/Fmocadors.jpg";
 import Fxal     from "../imatges/Fxal.jpg";
 import Fguants     from "../imatges/Fguants.jpg";
 import Fanimals    from "../imatges/Fanimals.jpg";
-
 import Fdimoni     from "../imatges/Fdimoni.jpg";
 import Fangel     from "../imatges/Fangel.jpg";
 import Fpastor     from "../imatges/Fpastor.jpg";
@@ -48,6 +45,8 @@ import { doc, updateDoc, deleteDoc,
           limit  } from 'firebase/firestore'; 
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
+import Benrera from '../JMGlobal/Benrera';
+
 export default function Vestuari05M() {
   const navigate=useNavigate();
   const [primer, setPrimer] = useState('99000');
@@ -246,24 +245,9 @@ export default function Vestuari05M() {
       };
       fetchAllMedia(); 
     }, []);   
-  useEffect(() => {
-     const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-     window.history.pushState({preventExit: true},'');
-     window.addEventListener('popstate',anularReturn);
-     return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-  }, [navigate]);
  const grups = [media.grup1];
  const canviQuant = (event) => {
    setNquant(event.target.value)   
-
 }; 
 const marcarImatgeRegG = () => {
   if (memoryN === 'Elegància')   {setNsubgrup(memoryL)};
@@ -291,8 +275,6 @@ const VerifGlobal2 = () => {
   setShowModaG(false);
 }
 const Global = async () => {
-  
-
   modiDoc();
   setShowModaG(false);
 }
@@ -372,27 +354,11 @@ const modiDoc = async () => {
     console.error('Error al modificar el document:', error);
   }
 };
-const canviMides = (event) => {
-  setNmides(event.target.value); 
-}; 
-const canviColor = (event) => {
-  setNcolor(event.target.value); 
-}; 
-const canvihdn = (event) => {
-  setNhdn(event.target.value); 
-}; 
+
 const canviNotes = (event) => {
   setNnotes(event.target.value); 
 }; 
-const canviObservacions = (event) => {
-  setNobservacions(event.target.value); 
-};
-const canviObres = (event) => {
-  setNobres(event.target.value); 
-}; 
-const canviUbic = (event) => {
-  setNubic(event.target.value); 
-}; 
+
 const canviNom = (event) => {
   setNnom(event.target.value); 
 }; 
@@ -519,15 +485,6 @@ const DmenuT = (optionT) => {
   setNmides(optionT);
   console.log('seleccionat Talla -'+optionT);
 }
-const toggleMenuU = () => {
-    setIsOpenU(!isOpenU);
-}  
-const DmenuU = (optionU) => {
-  setSelectedU(optionU);
-  setIsOpenU(false);
-  setNubic(optionU);
-  console.log('seleccionat UBICACIO -'+optionU);
-}
 const toggleMenuZ = () => {
     setIsOpenZ(!isOpenZ);
 }  
@@ -629,7 +586,7 @@ const enrere20 = () => {
 const endavant10 = () => {
   setSalta(20);
 } 
-const sacabat = () => {
+const Sacabat = () => {
   navigate('/Generic04'); 
 };
 const VerifBaixa = () => {
@@ -637,10 +594,8 @@ const VerifBaixa = () => {
   setEliminI(null);
 }
 const VerifReg = () => {
-  setShowModalRegA(false);
- 
+  setShowModalRegA(false); 
 }
-
 const confirmarBaixa = () => {
   if (eliminI) {
     deleteImage(eliminI);
@@ -783,6 +738,7 @@ const csvCollection = collection(db, 'SantviLog');
 
   //setShowModalReg(false);
  };
+ Benrera(Sacabat);
 return (
   <>
    <JMHeader /> 
@@ -813,7 +769,7 @@ return (
                           variant="warning"
                           size='sm'
                           type='button'                                    
-                          onClick={sacabat}>
+                          onClick={Sacabat}>
                           enrere  
             </Button> 
           </div>  
@@ -1328,7 +1284,7 @@ return (
                    variant="warning"
                    size='sm'
                     type='button'
-                    onClick={sacabat}>                              
+                    onClick={Sacabat}>                              
                       Enrere 
        </Button>  
        <Button className="mb-2" 

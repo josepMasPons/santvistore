@@ -10,13 +10,13 @@ import JMCos from "./JMComponents/JMCos";
 import JMCosT from "./JMComponents/JMCosT";
 import JMGrups01 from "./JMComponents/JMGrups01";
 
-import JMTermsConditions  from './Backups/JMTermsConditions';
-import JMCopyRight        from './Backups/JMCopyRight';
-import Backup             from './Backups/Backup';
-import Importacio         from './Backups/Importacio';
-import Exportacio         from './Backups/Exportacio';
-import Coleccions         from './Backups/Coleccions';
-import Versio             from './Backups/Versio';
+import JMTermsConditions  from './JMGlobal/JMTermsConditions';
+import JMCopyRight        from './JMGlobal/JMCopyRight';
+import Backup             from './JMGlobal/Backup';
+import Importacio         from './JMGlobal/Importacio';
+import Exportacio         from './JMGlobal/Exportacio';
+import Coleccions         from './JMGlobal/Coleccions';
+import Versio             from './JMGlobal/Versio';
 
 
 import Generic04 from "./JMComponents/Generic04";

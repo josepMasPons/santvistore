@@ -1,12 +1,8 @@
-// --- REVISAT VERSIO 6   10/03/2025  ---------------
-//  *************** ESPECIFIC PER ROBA  **************
-
 import React, { useEffect, useState } from 'react';
 import {Button, Container, Row, Col, Card,} from "react-bootstrap";
 import "./Pantalla05.css";
 import { ref as refCar, listAll, getDownloadURL, uploadBytesResumable } from 'firebase/storage'; 
 import 'react-lazy-load-image-component/src/effects/blur.css';
-//import 'bootstrap/dist/css/bootstrap.min.css';
 import {storageCar, db } from '../firebaseLoc'; 
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import Farmilla    from "../imatges/Farmilla.jpg";
@@ -36,21 +32,20 @@ import Fmocador     from "../imatges/Fmocadors.jpg";
 import Fxal     from "../imatges/Fxal.jpg";
 import Fguants     from "../imatges/Fguants.jpg";
 import Fanimals     from "../imatges/Fanimals.jpg";
-
 import Fdimoni     from "../imatges/Fdimoni.jpg";
 import Fangel     from "../imatges/Fangel.jpg";
 import Fpastor     from "../imatges/Fpastor.jpg";
 import Fpersonatge     from "../imatges/Fpersonatge.jpg";
-
 import JMHeader from "./JMHeader";
 import { doc, updateDoc, 
           getDoc, setDoc,
           getDocs, collection, 
           query, orderBy, writeBatch,
-          limit  } from 'firebase/firestore'; 
- 
+          limit  } from 'firebase/firestore';  
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
+import Benrera from "../JMGlobal/Benrera";
+
 export default function Vestuari05() {
 const navigate=useNavigate();
 
@@ -229,19 +224,7 @@ const handleCategorySelect = (category) => {
         }
       };    
       fetchAllMediaI(); 
-    const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-     window.history.pushState({preventExit: true},'');
-     window.addEventListener('popstate',anularReturn);
-     return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-  }, [navigate]); 
+   }, []); 
   const grups = [media.grup1];
   const handleSelect = (selectedIndex) => { 
     setUrlw(elements[selectedIndex].url);    
@@ -333,36 +316,18 @@ const altaDoc = async () => {
      }).catch((error) => {
        console.error('Error al guardar dades a Firestore:', error);
      });
-   
-   
-
     setSalta(30);
     setSaltaA(0);
   } catch (error) {
     console.error('Error en crear el document:', error);
   }
 };
-const canviMides = (event) => {
-  setNmides(event.target.value); 
-}; 
-const canviColor = (event) => {
-  setNcolor(event.target.value); 
-}; 
-const canvihdn = (event) => {
-  setNhdn(event.target.value); 
-}; 
 const canviNotes = (event) => {
   setNnotes(event.target.value); 
 }; 
 //const canviObservacions = (event) => {
 //  setNobservacions(event.target.value); 
 //};
-const canviObres = (event) => {
-  setNobres(event.target.value); 
-}; 
-const canviUbic = (event) => {
-  setNubic(event.target.value); 
-}; 
 const canviNom = (event) => {
   setNnom(event.target.value); 
 }; 
@@ -566,28 +531,7 @@ const categoriesP = [
 const handlePantallaChange = (ident) => {
   if (nnom != '') {
       console.log('actua el butó!!!! - '+ ident)
-      /*
-      setSelectedG('Unisex');   
-      setSelectedC('Neutre');   
-      setSelectedD('Llis');   
-      setSelectedT('Única');  
-      setSelectedE('Neutre');
-      setSelectedA('bàsic');   
-      setSelectedU('Ubicació'); 
-      setSelectedZ('Emmagatzemat');
-      */
       setNgrup(ident);
-      /*      
-      setNsubgrup('Neutre');
-      setNquant('');
-      setNmides('Única');
-      setNhdn('Unisex');
-      setNcolor('Neutre');
-      setNdibuix('Llis');
-      setNubic('');
-      setNobres('');
-      setNnotes('');
-      */
       setSalta(10);
   }
 }
@@ -604,20 +548,15 @@ const handlePantallaChange = (ident) => {
   setSalta(0);
 } 
 const enrere20 = () => {
-  
- /*setSelectedU('Ubicació');*/ 
-  /*setSelectedZ('Emmagatzemat');*/
- 
   setSalta(10);
 } 
 const endavant10 = () => {
-   /* setSelectedU('Ubicació'); */ 
-  /*setSelectedZ('Emmagatzemat');*/
   setSalta(20);
 } 
-const sacabat = () => {
+const Sacabat = () => {
   navigate('/Generic04'); 
 };
+Benrera(Sacabat);
 return (
   <>
    <JMHeader /> 
@@ -650,7 +589,7 @@ return (
               variant="warning"
               size='sm'
               type='button'                                    
-              onClick={sacabat}>
+              onClick={Sacabat}>
                  enrere  
           </Button>
           </div>
@@ -1116,7 +1055,7 @@ return (
                              variant="primary"
                              size='sm'
                              type='button'                                    
-                             onClick={sacabat}>
+                             onClick={Sacabat}>
                           fi alta
             </Button> 
             <div className="M4thumbnail-container">

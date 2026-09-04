@@ -5,12 +5,14 @@ import { emoji } from "./emoji";
 
   const Versio = () => {
     const navigate=useNavigate();
-    let Versio01 = emoji.teatre + 'SantviStore / Versió 14.2';
-    let Versio02 = emoji.rellotge + '07-2026 ';
+    const dataM = new Date();
+    let Versio01 = emoji.teatre + 'SantviStore / Versió 15.0';
+    let Versio02 = emoji.rellotge + 
+                `${dataM.getDate()}/${dataM.getMonth()+1}/${dataM.getFullYear()}`;
     let Versio03 = emoji.usuari + 'Copyright 2026 Jmas  /  http://www.josepmaspons.cat';
     let Versio04 = '--------------------------------------------------';
     let Versio05 = '------ pendent Pantalla05    incloir-hi SantviLog  ----';
-    let Versio06 = '------ inclou generar PDF i anular App.js -----------------------------';
+    let Versio06 = '------ inclou generar PDF i anular App.js  Benrera -----------------------------';
     localStorage.setItem('Versio01', Versio01);
     localStorage.setItem('Versio02', Versio02);
     localStorage.setItem('Versio03', Versio03);

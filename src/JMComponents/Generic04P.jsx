@@ -6,10 +6,8 @@ import { collection, getDocs } from 'firebase/firestore';
 import logoR from '../imatges/imatge00.jpg';
 import { storageCar, db } from '../firebaseLoc'; 
 import { useNavigate } from "react-router-dom";
-import logoSV from "../assets/logoSV.png"; 
 import JMHeader from "./JMHeader";
-import { BsDatabase, BsDatabaseUp } from "react-icons/bs";
-import { MdNoMeals } from "react-icons/md";
+import Benrera from "../JMGlobal/Benrera";
 
 function Generic04() {
   const [usuari, setUsuari] =     useState(localStorage.getItem('PassMail') || '');
@@ -50,24 +48,7 @@ function Generic04() {
              };};};};};   
             // console.log('Useeffect de tipus2 -', tipus2);
    }, [tipus2]);
-  useEffect(() => {
-      fetchFirestoreData();
-      const anularReturn = (event) => {
-        event.preventDefault();
-        if (window.history.state && window.history.state.preventExit) {
-          navigate(0);
-        }
-      }
-      window.history.pushState({preventExit: true},'');
-      window.addEventListener('popstate',anularReturn);
-      //console.log('Useeffect de navigate -', navigate);
-      return () => {
-        window.removeEventListener('popstate',anularReturn);
-        window.history.replaceState(null,'');
-      }
-     
-    }, [navigate]);
-
+ 
   useEffect(() => {  
       const fetchData = async () => {
         const linksCollection = collection(db, 'SantviStore');
@@ -127,8 +108,7 @@ function Generic04() {
       fetchData();
     }
     
-  }, [paraulax]);
-     
+  }, [paraulax]);    
 
   useEffect(() => {
     const fetchImage = async (index) => {
@@ -289,6 +269,7 @@ function Generic04() {
       setParts(2);
     }
   }
+  Benrera(Sacabat);
   return ( 
     <>
     <JMHeader/>      

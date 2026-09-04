@@ -14,23 +14,11 @@ import { doc, updateDoc, deleteDoc,
           getDocs, collection, 
           query, orderBy, writeBatch,
           limit  } from 'firebase/firestore'; 
+import Benrera from '../JMGlobal/Benrera';
  
 export default function JMPrestecM() {
   const navigate=useNavigate();
-  const [media, setMedia] = useState({grup1: {fotos: []}});
-  const [index, setIndex] = useState(0);
-  const [siretorn, setSiretorn] = useState('Retorn Préstec');
-  
-  const [urlw, setUrlw] = useState('');
   const [tipus1, setTipus1] = useState(localStorage.getItem('M_ident'));
-  const [tipus2, setTipus2] = useState(localStorage.getItem('M_ident2')); 
-  const [passNom,   setPassNom]  = useState(localStorage.getItem('PassNom'));
-  const [password,   setPassword]  = useState(localStorage.getItem('PassWord'));
-  const [passMail,  setPassMail] = useState(localStorage.getItem('PassMail'));
-  const [isOpenX, setIsOpenX] = useState(false);
-  const [selectedX, setSelectedX] = useState('');
-  const [memoryL, setMemoryL] = useState(localStorage.getItem('MemVLletra')); 
-  const [memoryN, setMemoryN] = useState(localStorage.getItem('MemVNom'));
   const [misaE, setMisaE] = useState(false);
   const dataIni = new Date();
   const anyI = dataIni.getFullYear();
@@ -162,21 +150,7 @@ export default function JMPrestecM() {
     };
     fetchAllMedia(); 
   }, [c13,c14,c15]); 
-  useEffect(() => {      
-    const anularReturn = (event) => {
-      event.preventDefault();
-       if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-       }
-    }
-    window.history.pushState({preventExit: true},'');
-    window.addEventListener('popstate',anularReturn);
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }       
-  }, [navigate]); 
- 
+  
 const canviP02 = (event) => {
   //setP02(event.target.value); 
 }; 
@@ -281,7 +255,10 @@ const gravCanvis = async () => {
 };
 
 const imatge = { src: c16, alt: 'Una imatge' };
-
+const Sacabat = () => {
+     navigate('/Generic04');     
+};
+Benrera(Sacabat);
 return (
     <>
     <JMHeader/>
@@ -424,7 +401,7 @@ return (
                            variant="warning"
                            size='sm'
                            type='submit'
-                          onClick={()=> navigate('/Generic04')}>
+                          onClick={Sacabat}>
                         Enrere
                </Button> 
               {/*(password.charAt(12) ===  'X')  &&*/}

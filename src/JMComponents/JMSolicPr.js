@@ -2,9 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { Container, Row,Navbar, Nav,  Col, Card, Button, Image} from "react-bootstrap";
 import { collection, getDocs } from 'firebase/firestore'; 
-import { ref as refCar, listAll, getDownloadURL } from 'firebase/storage'; 
 import { storageCar, db } from '../firebaseLoc'; 
-import logoSV from "../assets/logoSV.png"; 
 import foto01 from "../imatges/imatge01.jpg";
 import foto02 from "../imatges/imatge03.jpg";
 import foto03 from "../imatges/imatge04.jpg";
@@ -13,6 +11,7 @@ import foto05 from "../imatges/imatge06.jpg";
 import { useNavigate } from "react-router-dom";
 import "./JMLogin.css";
 import JMHeader from "./JMHeader";
+import Benrera from "../JMGlobal/Benrera";  
 
 function JMSolicPr() {
   const [data, setData] = useState([]);   
@@ -35,27 +34,7 @@ function JMSolicPr() {
     localStorage.setItem('Nnivell', nnivell);     
    }, [password, nnivell]); 
 
-   useEffect(() => {
-    const anularReturn = (event) => {
-      event.preventDefault();
-
-       // 1.- evita que el butó enrere et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-       // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-       // 3.- Gestiona events del butó enrere
-    window.addEventListener('popstate',anularReturn);
-       // 4.- Neteja 
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-   }, [navigate]);
-    //************************************************** */
-  useEffect(() => {  
+   useEffect(() => {  
           const fetchData = async () => {
            const linksCollection = collection(db, 'SantviNoms');
            try {
@@ -120,7 +99,11 @@ function JMSolicPr() {
     ...(tecnic === 'X' ? [{ name: 'Tècnic',        image: foto03 }] : []),
     ...(taller === 'X' ? [{ name: 'Taller teatre', image: foto04 }] : []),
     ...(util   === 'X' ? [{ name: 'Utillatge',     image: foto05 }] : []),
-  ];
+  ];  
+  function Sacabat() {
+    navigate('/JMLogin');
+  } 
+   Benrera(Sacabat);
  return (
   <>
     <JMHeader />
@@ -165,7 +148,7 @@ function JMSolicPr() {
           className="mb-2"
           variant="warning"
           size='sm'
-          onClick={() => navigate('/JMLogin')}
+          onClick={Sacabat}
         >
            Enrere
         </Button>

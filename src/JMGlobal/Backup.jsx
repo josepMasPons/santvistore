@@ -1,13 +1,14 @@
 import { useNavigate } from "react-router-dom";
 import { Navbar, Container, Row, Nav, Col, Card, Button } from "react-bootstrap";
 import { emoji } from "./emoji";
-
+import Benrera from "./Benrera";
 const Backup = () => {
   const navigate=useNavigate();
   function Sacabat() {    
      localStorage.setItem('Programa', '/JMCos');
      navigate('/JMCos');
   }
+  Benrera(Sacabat);
   return (
     <>  
      <div  style={{ textAlign: "center", fontFamily: "Arial, sans-serif" }}>  

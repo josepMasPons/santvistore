@@ -1,12 +1,8 @@
  
-// *********ESPECIFIC PER ROBA **********************
 import React, { useRef, useEffect, useState } from "react";
-
-import { findAllByTestId } from '@testing-library/react';
-import {exportarPDF} from '../Backups/ExportarPDF';
+import {exportarPDF} from '../JMGlobal/ExportarPDF';
 import jsPDF from "jspdf";
-import html2canvas from "html2canvas";
- 
+import html2canvas from "html2canvas"; 
 import { Form, Button, Container, Row, Col, Card} from "react-bootstrap";
 import "./Pantalla05.css";
 import { ref as refCar, listAll, getDownloadURL, uploadBytesResumable } from 'firebase/storage'; 
@@ -16,7 +12,7 @@ import {storageCar, db } from '../firebaseLoc';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import JMHeader from "./JMHeader";
 import { useNavigate } from "react-router-dom";
-
+import Benrera from "../JMGlobal/Benrera";
  
 export default function Vestuari05() {
   const navigate=useNavigate();
@@ -131,27 +127,7 @@ export default function Vestuari05() {
     };
     fetchAllMedia();  
 
-    //************************************** 
-    const anularReturn = (event) => {
-      event.preventDefault();
-
-       // 1.- evita que el butó enrere et tregui de l'aplicació
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-       // 2.- afageix un estat al historial per no surtir directament
-    window.history.pushState({preventExit: true},'');
-       // 3.- Gestiona events del butó enrere
-    window.addEventListener('popstate',anularReturn);
-       // 4.- Neteja 
-    return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-    //************************************************ 
-    
-  }, [navigate]); 
+   }, []); 
  
   const grups = [media.grup1];
   const handleThumbnailClick = (selectedIndex) => {
@@ -192,9 +168,14 @@ export default function Vestuari05() {
     const modificar = () => {
     navigate('/Vestuari05M');
    };
-   const solicitar = () => {
-    navigate('/JMPrestecA');
+   const Sacabat = () => {
+      if(prestec === 'S') {
+       navigate('/Generic04P')
+       } else {
+       navigate('/Generic04')
+       }
    };
+   Benrera(Sacabat);
   return (
     <>
     <JMHeader/>
@@ -321,12 +302,7 @@ export default function Vestuari05() {
                            variant="warning"
                            size='sm'
                            type='submit'
-                            onClick={()=> {
-                            if(prestec === 'S') {
-                            navigate('/Generic04P')
-                            } else {
-                            navigate('/Generic04')
-                          }}}>
+                            onClick={Sacabat}>
                         Enrere
                </Button>
                {/*(password.charAt(12) ===  'X' &&*/}

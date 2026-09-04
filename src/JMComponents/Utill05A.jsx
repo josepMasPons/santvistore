@@ -25,16 +25,16 @@ import Ualtres     from "../imatges/Fvaris.jpg";
 import Ujardineria from "../imatges/Ujardineria.jpg";
 import Uparaigues  from "../imatges/Uparaigues.jpg";
 import Upastor     from "../imatges/Fpastor.jpg";
-
 import JMHeader from "./JMHeader";
 import { doc, updateDoc, 
           getDoc, setDoc,
           getDocs, collection, 
           query, orderBy, writeBatch,
-          limit  } from 'firebase/firestore'; 
- 
+          limit  } from 'firebase/firestore';  
 import { deleteObject } from 'firebase/storage'; 
 import { useNavigate } from 'react-router-dom';
+import Benrera from '../JMGlobal/Benrera';
+
 export default function Vestuari05() {
   const navigate=useNavigate();
 
@@ -180,19 +180,7 @@ export default function Vestuari05() {
         }
       };    
       fetchAllMediaI(); 
-    const anularReturn = (event) => {
-      event.preventDefault();
-      if (window.history.state && window.history.state.preventExit) {
-        navigate(0);
-      }
-    }
-     window.history.pushState({preventExit: true},'');
-     window.addEventListener('popstate',anularReturn);
-     return () => {
-      window.removeEventListener('popstate',anularReturn);
-      window.history.replaceState(null,'');
-    }
-  }, [navigate]); 
+   }, []); 
   const grups = [media.grup1];
   const handleSelect = (selectedIndex) => { 
     setUrlw(elements[selectedIndex].url);    
@@ -293,15 +281,7 @@ const altaDoc = async () => {
     console.error('Error en crear el document:', error);
   }
 };
-const canviMides = (event) => {
-  setNmides(event.target.value); 
-}; 
-const canviColor = (event) => {
-  setNcolor(event.target.value); 
-}; 
-const canvihdn = (event) => {
-  setNhdn(event.target.value); 
-}; 
+ 
 const canviNotes = (event) => {
   setNnotes(event.target.value); 
 }; 
@@ -317,7 +297,6 @@ const canviUbic = (event) => {
 const canviNom = (event) => {
   setNnom(event.target.value); 
 }; 
-
 const deleteImage = async (imageName) => {
   try {
     const grup1Path = `santviStore/${localStorage.getItem('M_ident')}/${c02}-${c01}`;
@@ -405,27 +384,8 @@ const uploadImage = async () => {
     console.error('Error al redimensionar la imatge:', error);
   }
 };
-const toggleMenuG = () => {
-  setIsOpenG(!isOpenG);
-}  
-const DmenuG = (optionG) => {
-  setSelectedG(optionG);
-  setIsOpenG(false);
-  setNhdn(optionG)
-  console.log('seleccionat GÈNERE- '+ optionG);
-}
-const toggleMenuC = () => {
-  setIsOpenC(!isOpenC);
-}  
-const DmenuC = (optionC) => {
-  setSelectedC(optionC);
-  setIsOpenC(false);
-  setNcolor(optionC);
-  console.log('seleccionat  COLOR- '+ optionC);
-}
-const toggleMenuD = () => {
-  setIsOpenD(!isOpenD);
-}  
+ 
+
 const DmenuD = (optionD) => {
   setSelectedD(optionD);
   setIsOpenD(false);
@@ -470,16 +430,6 @@ const DmenuZ = (optionZ) => {
   setNobres(optionZ);
   console.log('seleccionat conservació -'+optionZ);
 }
-const toggleMenuE = () => {
-    setIsOpenE(!isOpenE);
-}  
-const DmenuE = (optionE) => {
-  setSelectedE(optionE.toUpperCase());
-  setIsOpenE(false); 
-  setNsubgrup(optionE.toUpperCase());
-  console.log('seleccionat prestatgeria -'+optionE);
-};
-
 const toggleMenuA = () => {
   setIsOpenA(!isOpenA);
 }  
@@ -511,22 +461,20 @@ const categoriesR = [
   { name: 'Pastorets',          image: Upastor },
   { name: 'Altre',              image: Ualtres },
 ];
-
 const handlePantallaChange = (ident) => {
   if (nnom != '') {
       console.log('actua el butó!!!! - '+ ident)
       setNgrup(ident);
       setSalta(20);
   }
-}
- 
+} 
 const enrere20 = () => {
  setSalta(0);
 } 
- 
-const sacabat = () => {
+const Sacabat = () => {
   navigate('/Generic04'); 
 };
+Benrera(Sacabat);
 return (
   <>
    <JMHeader /> 
@@ -559,7 +507,7 @@ return (
               variant="warning"
               size='sm'
               type='button'                                    
-              onClick={sacabat}>
+              onClick={Sacabat}>
               <i className="fas fa-sign-out-alt">
               </i>  
                    enrere  
@@ -762,7 +710,7 @@ return (
                              variant="primary"
                              size='sm'
                              type='button'                                    
-                             onClick={sacabat}>
+                             onClick={Sacabat}>
                            fi alta
             </Button> 
             <div className="M4thumbnail-container">
