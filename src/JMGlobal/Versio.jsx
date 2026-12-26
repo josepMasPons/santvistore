@@ -7,8 +7,11 @@ import { emoji } from "./emoji";
     const navigate=useNavigate();
     const dataM = new Date();
     let Versio01 = emoji.teatre + 'SantviStore / Versió 15.0';
-    let Versio02 = emoji.rellotge + 
-                `${dataM.getDate()}/${dataM.getMonth()+1}/${dataM.getFullYear()}`;
+    //let Versio02 = emoji.rellotge + 
+    //            `${dataM.getDate()}/${dataM.getMonth()+1}/${dataM.getFullYear()}`;
+    let Versio02 = emoji.rellotge +
+                `divendres - 04/09/2026`;   
+                                        
     let Versio03 = emoji.usuari + 'Copyright 2026 Jmas  /  http://www.josepmaspons.cat';
     let Versio04 = '--------------------------------------------------';
     let Versio05 = '------ pendent Pantalla05    incloir-hi SantviLog  ----';
